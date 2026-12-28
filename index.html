@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Racine</title>
-<meta name="claude:search" content="Racine : application d'entraînement au calcul et aux algorithmes Python pour le lycée, en français : fractions, puissances, racines, développer, factoriser, équations, fonctions, et les chapitres de première et terminale : second degré, trigonométrie, géométrie, vecteurs, loi binomiale, limites, intégrales, espace, complexes. L'élève fait un diagnostic, des séries par niveau et un échauffement, tape ses réponses et lit un corrigé détaillé. Points, rangs, boutique de mascottes à adopter et à habiller, sur un cahier à grands carreaux très coloré.">
+<meta name="claude:search" content="Racine : application d'entraînement au calcul et aux algorithmes Python pour le lycée, en français : fractions, puissances, racines, développer, factoriser, équations, fonctions, et les chapitres de première et terminale : second degré, trigonométrie, géométrie, vecteurs, loi binomiale, limites, intégrales, espace. L'élève fait un diagnostic, des séries par niveau et un échauffement, tape ses réponses et lit un corrigé détaillé. Points, rangs, boutique de mascottes à adopter et à habiller, sur un cahier à grands carreaux très coloré.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>/* Chrome propose l’installation très tôt : on garde sa proposition pour le bouton */ addEventListener("beforeinstallprompt", e => { e.preventDefault(); window.propose = e; });</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1906,10 +1906,12 @@ const cinq = x => dl(+x.toFixed(6));
     const dro = f === 1 ? `de la droite $(AB)$, avec $A${pt(A)}$ et $B${pt(B)}$,` : `de la droite $${par(A, u, 't')}$`, pl = f === 2 ? W`du plan passant par $C${pt(C0)}$ et de vecteur normal $\vec n${vec(...n)}$` : `du plan $${eqp}$`;
     return G(`Donner les coordonnées du point d’intersection ${dro} et ${pl}.${types.length > 1 ? PH : ''}`, t ? I0 : ty === 'c' ? 'infinité' : 'aucune', s, f === 1 ? 'Écris d’abord une représentation paramétrique de (AB).' : f === 2 ? 'Écris d’abord une équation du plan.' : 'Remplace x, y et z par leurs expressions en t dans l’équation du plan.', M0 => { const i = [0, 1, 2].find(i => u[i]), z = (M0[i] - A[i]) / u[i]; return A.every((x, j) => Math.abs(x + z * u[j] - M0[j]) < 1e-9) && Math.abs(n.reduce((s, x, j) => s + x * M0[j], d)) < 1e-9; }, t ? '' : ty === 'c' ? 'une infinité de points communs (droite contenue dans le plan)' : 'aucun point commun (droite strictement parallèle au plan)'); };
   neuf('espac', { id: 'inter', n: 'Intersections dans l’espace', g: 5, c: [W`**Système 3 × 3** : on élimine $x$ dans deux lignes, puis $y$ dans la dernière. Si on arrive à $0=5$ : aucune solution ; à $0=0$ : une infinité`, W`**Droite et plan** : on remplace $x$, $y$, $z$ par leurs expressions en $t$ dans l’équation du plan`, W`$\vec n\cdot\vec u=0$ : la droite est parallèle au plan (ou contenue dans le plan)`, W`**Deux droites** : on égale les coordonnées, avec **deux paramètres différents** $t$ et $s$ ; on résout deux équations et on vérifie avec la troisième`, W`Vecteurs directeurs non colinéaires et système sans solution : droites non coplanaires`], L: [
-    [sy3('u', 1), sy3('u'), sy3(), sy3()],
+    [sy3('u', 1), sy3('u'), sy3('0'), sy3('i')],
     [d2(['s'], 0), dp(['s'], 2)],
     [d2(['s', 's', 'n', 'p'], 1), dp(['s', 's', 'p', 'c'], 3)],
-    [d2(['s', 'n', 'p', 'c'], 1), dp(['s'], 3, 0, 1), dp(['s', 's', 'p', 'c'], 3, 1), dp(['s', 's', 'p', 'c'], 3, 2)]] }); }
+    [d2(['s', 'n', 'p', 'c'], 1), dp(['s'], 3, 0, 1), dp(['s', 's', 'p', 'c'], 3, 1), dp(['s', 's', 'p', 'c'], 3, 2)]] });
+  /* série de 8 systèmes : cinq avec un triplet solution, puis aucune solution, puis deux fois une infinité */
+  TI.inter.plan = { 1: [0, 1, 0, 1, 1, 2, 3, 3] }; }
 /* ---------- Géométrie : Seconde (groupe 7) et Terminale ---------- */
 { const ov = x => W`\overrightarrow{${x}}`, CH = (q, ch, a, s, h, o = {}) => ({ q, k: 'choix', ch, a: '' + a, s, h, ...o }), cooP = (n, A) => `${n}(${A.map(x => L('' + x)).join('\\,;')})`, moins = (B, A) => B.map((b, i) => b - A[i]), mel1 = l => l.map(x => [rnd(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]), cmL = v => W`${dl(v)}\ \text{cm}`;
   const NOMS = ['ABC', 'DEF', 'EFG', 'IJK', 'MNP', 'RST', 'KLM'], T3 = [[3, 4, 5], [3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29]];
@@ -2063,6 +2065,8 @@ const cinq = x => dl(+x.toFixed(6));
   neuf('espac', { id: 'copl', n: 'Alignement et coplanarité dans l’espace', g: 5, c: [W`$\vec u$ et $\vec v$ colinéaires : il existe un **même** $k$ tel que $\vec v=k\vec u$ pour les trois coordonnées`, W`$A$, $B$, $C$ non alignés : $(A\,;\overrightarrow{AB},\overrightarrow{AC})$ est un repère du plan $(ABC)$`, W`$\vec u$ et $\vec v$ non colinéaires : $\vec u,\vec v,\vec w$ sont coplanaires s’il existe $a$ et $b$ tels que $\vec w=a\vec u+b\vec v$`, W`$A$, $B$, $C$, $D$ non coplanaires : $(A\,;\overrightarrow{AB},\overrightarrow{AC},\overrightarrow{AD})$ est un repère de l’espace`], L: [[col3, kl3], [ali3, alim], [decomp, cop3, cop3], [cop4, cop4, parm]] });
   for (const t of TH) TI[t.id] ??= t; }
 }
+/* thème retiré de l'application ; TI le garde, pour que les anciennes sauvegardes restent lisibles */
+const RETIRES = ['cplex']; for (const k of RETIRES) TH.splice(TH.indexOf(TI[k]), 1);
 /* ---------- Interface ---------- */
 {
 const $ = i => document.getElementById(i), KEY = 'atelier-calcul-1';
@@ -2072,7 +2076,7 @@ const day = () => { const d = new Date(); return Math.floor((d - d.getTimezoneOf
 const GR = ['Nombres', 'Calcul littéral', 'Équations', 'Fonctions', 'Première', 'Terminale', 'Algorithmes en Python', 'Géométrie'], NV = ['', 'reprendre les bases', 'consolider', 'niveau attendu', 'approfondir'];
 const GAP = [1, 3, 7, 16, 35];
 let D0 = { cl: '2', sk: {}, rec: {}, j: {}, nom: '', son: 0, best: 0, tb: {}, tab: { t: [6, 7, 8, 9], o: 2 } };
-const solde = () => { if (!Number.isFinite(D0.xp)) D0.xp = Object.values(D0.j).reduce((s, v) => s + v[1] * 10, 0); };
+const solde = () => { for (const k of RETIRES) { for (const l of [1, 2, 3, 4]) delete D0.sk[k + l]; if (D0.rec) delete D0.rec[k]; } if (!Number.isFinite(D0.xp)) D0.xp = Object.values(D0.j).reduce((s, v) => s + v[1] * 10, 0); };
 const okData = o => o && typeof o === 'object' && o.sk && typeof o.sk === 'object' && Object.keys(o.sk).every(k => TI[k.slice(0, -1)]) && Object.values(o.sk).every(s => /^[01]*$/.test(s.h));
 try { const o = JSON.parse(localStorage.getItem(KEY)); if (okData(o)) D0 = { ...D0, ...o }; } catch (e) {}
 solde(); if (!D0.tb || typeof D0.tb !== 'object') D0.tb = {}; if (!Array.isArray(D0.tab?.t)) D0.tab = { t: [6, 7, 8, 9], o: 2 }; D0.tab.t = D0.tab.t.filter(x => x > 1 && x < 13);
@@ -2201,7 +2205,7 @@ const seed = () => 1 + Math.floor(Math.random() * 1e9);
 const item = (k, l, r = Math.random) => ({ k, l, g: Math.floor(r() * TI[k].L[l - 1].length), z: 1 + Math.floor(r() * 1e9) });
 const mel = (a, r = Math.random) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const varie = (l, r) => { for (let i = 1; i < l.length; i++) { const n = TI[l[i].k].L[l[i].l - 1].length; if (n > 1 && l[i].k === l[i - 1].k && l[i].l === l[i - 1].l) l[i].g = (l[i - 1].g + 1) % n; } return l; };
-const serieT = (k, l, n = 8) => ({ m: 'train', nom: `${TI[k].n}, niveau ${l}`, k, l, items: varie(Array.from({ length: n }, () => item(k, l))) });
+const serieT = (k, l, n = 8) => ({ m: 'train', nom: `${TI[k].n}, niveau ${l}`, k, l, items: TI[k].plan?.[l] ? TI[k].plan[l].map(g => ({ k, l, g, z: seed() })) : varie(Array.from({ length: n }, () => item(k, l))) });
 const echauf = () => { const ids = portee().map(t => t.id), d = day(), du = mel(Object.keys(D0.sk).filter(c => D0.sk[c].due <= d && ids.includes(c.slice(0, -1)))).sort((a, b) => taux(D0.sk[a]) - taux(D0.sk[b])).slice(0, 6).map(c => item(c.slice(0, -1), +c.slice(-1)));
   const vus = new Set(du.map(x => x.k)), lib = mel(ids.filter(k => !vus.has(k))), haut = lib.filter(k => TI[k].g > 3 && TI[k].g < 6).slice(0, 6), reste = [...haut, ...lib.filter(k => !haut.includes(k) && (TI[k].g < 4 || TI[k].g > 5))].slice(0, 10 - du.length).map(k => item(k, conseil(k))); return { m: 'echauf', nom: 'Échauffement du jour', items: mel([...du, ...reste]) }; };
 const DIAGS = { 2: ['tab', 'rel', 'frac', 'puis', 'rac', 'pct', 'red', 'fact', 'eq1'], 1: ['frac', 'red', 'fact', 'eq1', 'deg2', 'der', 'sui', 'trig'], T: ['fact', 'deg2', 'der', 'sui', 'trig', 'expln', 'limf', 'integ'] };
